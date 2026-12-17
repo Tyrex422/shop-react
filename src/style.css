@@ -1456,8 +1456,12 @@ dialog::backdrop {
   .advantages-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  /* описание магазина — на всю ширину, ниже «Разделы» и «Контакты» в два столбца */
   .site-footer__grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  }
+  .site-footer__grid > :first-child {
+    grid-column: 1 / -1;
   }
 }
 @media (max-width: 900px) {
@@ -1524,8 +1528,18 @@ dialog::backdrop {
     padding: 32px var(--space-md) var(--space-lg);
   }
   .site-footer__grid {
-    grid-template-columns: 1fr;
-    gap: var(--space-lg);
+    gap: var(--space-lg) var(--space-md);
+  }
+  .site-footer__list {
+    font-size: 13.5px;
+  }
+  .site-footer__contact {
+    gap: 6px;
+    overflow-wrap: anywhere;
+  }
+  .site-footer__icon {
+    width: 16px;
+    height: 16px;
   }
   .chat-open {
     left: var(--space-md);
@@ -1581,9 +1595,17 @@ dialog::backdrop {
   list-style: none;
   font-size: 1.05rem;
 }
-.contact-list strong {
-  display: inline-block;
-  min-width: 130px;
+.contact-list__contact {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.contact-list__icon {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin-top: 2px;
+  color: var(--color-primary);
 }
 .map-frame {
   overflow: hidden;
