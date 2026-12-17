@@ -31,19 +31,14 @@ export default function Header({ onOpenFav }) {
               </NavLink>
             </li>
             <li className="site-nav__item">
-              <NavLink className={linkClass} to="/contacts">
-                Контакты
-              </NavLink>
-            </li>
-            <li className="site-nav__item">
               <AnchorLink className="site-nav__link" anchor="advantages">
                 О нас
               </AnchorLink>
             </li>
-            <li className="site-nav__item">
-              <AnchorLink className="site-nav__link" anchor="contacts">
-                Связь
-              </AnchorLink>
+            <li className="site-nav__item site-nav__item--sep">
+              <NavLink className={linkClass} to="/contacts">
+                Контакты
+              </NavLink>
             </li>
             <li className="site-nav__item">
               <button
